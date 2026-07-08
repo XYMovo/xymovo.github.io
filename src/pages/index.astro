@@ -1,16 +1,50 @@
 ---
+import { getCollection } from "astro:content";
+import { postFilter } from "@/utils/postFilter";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
+import Card from "@/components/Card.astro";
+import config from "@/config";
+
+const allPosts = await getCollection("posts");
+const sortedPosts = allPosts
+  .filter(postFilter)
+  .sort(
+    (a, b) =>
+      new Date(b.data.pubDatetime).getTime() -
+      new Date(a.data.pubDatetime).getTime()
+  );
+
+const latestPosts = sortedPosts.slice(0, config.posts.perIndex);
 ---
 
-<Layout>
+<Layout title={config.site.title} description={config.site.description}>
   <Header />
-  <main class="mx-auto flex w-full max-w-3xl flex-1 flex-col px-4 py-8">
-    <h1 class="mb-4 text-3xl font-bold">👋 欢迎来到我的博客</h1>
-    <p class="text-gray-600 dark:text-gray-400">
-      分享技术与思考。文章即将上线。
-    </p>
+  <main class="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
+    <h1 class="mb-2 text-3xl font-bold">👋 欢迎来访</h1>
+    <p class="text-muted-foreground mb-10">{config.site.subtitle}</p>
+
+    <h2 class="mb-6 text-2xl font-bold">最新文章</h2>
+
+    {latestPosts.length === 0 ? (
+      <p class="text-muted-foreground">暂无文章。</p>
+    ) : (
+      <ul class="space-y-6">
+        {latestPosts.map(post => <Card {...post} />)}
+      </ul>
+    )}
+
+    {sortedPosts.length > config.posts.perIndex && (
+      <div class="mt-10 text-center">
+        <a
+          href="/posts/"
+          class="text-accent hover:text-accent/80 inline-flex items-center gap-1 text-sm font-medium transition-colors"
+        >
+          查看全部文章 →
+        </a>
+      </div>
+    )}
   </main>
   <Footer />
 </Layout>

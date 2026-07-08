@@ -1,0 +1,32 @@
+---
+import type { CollectionEntry } from "astro:content";
+import dayjs from "dayjs";
+
+type Props = CollectionEntry<"posts">;
+
+const { data } = Astro.props;
+const { title, pubDatetime, description, tags } = data;
+---
+
+<li class="border-border bg-muted rounded-xl border p-6 transition-shadow hover:shadow-md">
+  <article>
+    <a href={`/posts/${Astro.props.id}/`} class="group">
+      <h2 class="group-hover:text-accent mb-2 text-xl font-semibold transition-colors">
+        {title}
+      </h2>
+    </a>
+    <p class="text-muted-foreground mb-3 text-sm">
+      {dayjs(pubDatetime).format("YYYY 年 M 月 D 日")}
+    </p>
+    <p class="text-muted-foreground mb-4 leading-relaxed">{description}</p>
+    {tags && tags.length > 0 && (
+      <div class="flex flex-wrap gap-2">
+        {tags.map(tag => (
+          <span class="bg-accent/10 text-accent rounded-full px-3 py-1 text-xs font-medium">
+            {tag}
+          </span>
+        ))}
+      </div>
+    )}
+  </article>
+</li>
