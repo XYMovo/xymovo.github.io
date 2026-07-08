@@ -20,7 +20,7 @@ export type SocialLink = {
 };
 
 const siteConfig: SiteConfig = {
-  url: "https://example.com",
+  url: "https://xymovo.github.io",
   title: "XYM 的博客",
   description: "分享技术与思考",
   author: "XYMovo",

@@ -76,6 +76,7 @@ const socialImageURL = new URL(ogImage, Astro.site ?? Astro.url).href;
   </head>
   <body
     class="bg-background text-foreground selection:bg-accent/75 selection:text-accent-foreground flex min-h-svh flex-col"
+    data-pagefind-body
   >
     <slot />
     <script>
