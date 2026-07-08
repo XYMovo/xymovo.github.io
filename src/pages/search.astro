@@ -1,0 +1,26 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import config from "@/config";
+---
+
+<Layout title={`搜索 | ${config.site.title}`}>
+  <Header />
+  <main class="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
+    <h1 class="mb-8 text-3xl font-bold">搜索</h1>
+    <div id="search"></div>
+  </main>
+  <Footer />
+  <link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+  <script is:inline>
+    window.addEventListener("DOMContentLoaded", () => {
+      const el = document.createElement("script");
+      el.src = "/pagefind/pagefind.js";
+      el.onload = () => {
+        new PagefindUI({ element: "#search", showSubResults: true });
+      };
+      document.body.appendChild(el);
+    });
+  </script>
+</Layout>
