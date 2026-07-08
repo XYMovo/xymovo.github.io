@@ -1,0 +1,21 @@
+---
+import { getCollection, render } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+
+const aboutPage = (await getCollection("pages")).find(
+  page => page.id === "about"
+);
+const { Content } = aboutPage ? await render(aboutPage) : { Content: undefined };
+---
+
+<Layout title="关于 | XYM 的博客">
+  <Header />
+  <main class="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
+    <article class="prose prose-neutral dark:prose-invert max-w-none">
+      {aboutPage ? <Content /> : <p>关于页面暂未创建。</p>}
+    </article>
+  </main>
+  <Footer />
+</Layout>

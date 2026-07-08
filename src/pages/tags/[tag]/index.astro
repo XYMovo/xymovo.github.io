@@ -1,0 +1,58 @@
+---
+import { getCollection } from "astro:content";
+import { postFilter } from "@/utils/postFilter";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import Card from "@/components/Card.astro";
+
+export async function getStaticPaths() {
+  const allPosts = await getCollection("posts");
+  const filteredPosts = allPosts.filter(postFilter);
+
+  const tags = new Set<string>();
+  for (const post of filteredPosts) {
+    for (const tag of post.data.tags) {
+      tags.add(tag);
+    }
+  }
+
+  return [...tags].map(tag => ({
+    params: { tag },
+    props: { tag },
+  }));
+}
+
+type Props = {
+  tag: string;
+};
+
+const { tag } = Astro.props;
+
+const allPosts = await getCollection("posts");
+const taggedPosts = allPosts
+  .filter(postFilter)
+  .filter(post => post.data.tags.includes(tag))
+  .sort(
+    (a, b) =>
+      new Date(b.data.pubDatetime).getTime() -
+      new Date(a.data.pubDatetime).getTime()
+  );
+---
+
+<Layout title={`#${tag} | XYM 的博客`}>
+  <Header />
+  <main class="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
+    <h1 class="mb-2 text-3xl font-bold"># {tag}</h1>
+    <p class="text-muted-foreground mb-8">共 {taggedPosts.length} 篇文章</p>
+
+    {taggedPosts.length === 0 ? (
+      <p class="text-muted-foreground">暂无文章。</p>
+    ) : (
+      <ul class="space-y-6">
+        {taggedPosts.map(post => <Card {...post} />)}
+      </ul>
+    )}
+  </main>
+  <Footer />
+</Layout>
