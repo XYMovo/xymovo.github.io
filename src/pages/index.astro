@@ -1,16 +1,16 @@
 ---
-// Placeholder index page — will be replaced in Commit 4
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
 ---
 
-<!doctype html>
-<html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>我的博客</title>
-  </head>
-  <body>
-    <h1>🚧 博客搭建中</h1>
-    <p>正在进行 Commit 1 基础设施升级...</p>
-  </body>
-</html>
+<Layout>
+  <Header />
+  <main class="mx-auto flex w-full max-w-3xl flex-1 flex-col px-4 py-8">
+    <h1 class="mb-4 text-3xl font-bold">👋 欢迎来到我的博客</h1>
+    <p class="text-gray-600 dark:text-gray-400">
+      分享技术与思考。文章即将上线。
+    </p>
+  </main>
+  <Footer />
+</Layout>

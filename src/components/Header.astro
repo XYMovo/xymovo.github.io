@@ -1,0 +1,53 @@
+---
+import config from "@/config";
+
+const { site } = config;
+const navLinks = [
+  { href: "/", label: "首页" },
+  { href: "/posts", label: "文章" },
+  { href: "/tags", label: "标签" },
+  { href: "/about", label: "关于" },
+];
+---
+
+<header class="border-border bg-background border-b">
+  <div class="mx-auto flex max-w-3xl items-center justify-between px-4 py-4">
+    <a href="/" class="text-xl font-bold whitespace-nowrap hover:opacity-80">
+      {site.title}
+    </a>
+    <nav>
+      <ul class="flex items-center gap-2 sm:gap-4">
+        {navLinks.map(({ href, label }) => (
+          <li>
+            <a
+              href={href}
+              class="text-muted-foreground hover:text-foreground block px-2 py-1 text-sm font-medium transition-colors"
+            >
+              {label}
+            </a>
+          </li>
+        ))}
+        <li>
+          <button
+            id="theme-btn"
+            class="hover:text-foreground text-muted-foreground flex size-8 cursor-pointer items-center justify-center rounded-md transition-colors hover:bg-white/10"
+            aria-label="切换主题"
+            aria-live="polite"
+          >
+            <span class="block dark:hidden">🌙</span>
+            <span class="hidden dark:block">☀️</span>
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  import { toggleTheme } from "@/scripts/theme";
+
+  document.getElementById("theme-btn")?.addEventListener("click", toggleTheme);
+  document.addEventListener("astro:after-swap", () => {
+    document.getElementById("theme-btn")?.addEventListener("click", toggleTheme);
+  });
+</script>
