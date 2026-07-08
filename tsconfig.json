@@ -3,6 +3,7 @@
   "include": [".astro/types.d.ts", "src"],
   "exclude": ["dist", "node_modules"],
   "compilerOptions": {
+    "moduleResolution": "bundler",
     "baseUrl": ".",
     "paths": {
       "@/*": ["src/*"]
