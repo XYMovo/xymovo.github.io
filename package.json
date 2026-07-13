@@ -21,7 +21,6 @@
     "tailwindcss": "^4.3.0"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.9",
     "pagefind": "^1.5.2",
     "typescript": "^5.8.0"
   }
