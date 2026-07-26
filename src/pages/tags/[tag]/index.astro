@@ -5,6 +5,7 @@ import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import Card from "@/components/Card.astro";
+import config from "@/config";
 
 export async function getStaticPaths() {
   const allPosts = await getCollection("posts");
@@ -40,17 +41,30 @@ const taggedPosts = allPosts
   );
 ---
 
-<Layout title={`#${tag} | XYM 的博客`}>
+<Layout title={`#${tag} | ${config.site.title}`}>
   <Header />
-  <main class="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
-    <h1 class="mb-2 text-3xl font-bold"># {tag}</h1>
-    <p class="text-muted-foreground mb-8">共 {taggedPosts.length} 篇文章</p>
+  <main class="mx-auto w-full max-w-3xl flex-1 px-4 py-10">
+    <div class="animate-fade-up mb-10">
+      <a
+        href="/tags"
+        class="text-muted-foreground hover:text-accent mb-4 inline-flex items-center gap-1.5 text-sm font-medium transition-colors"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
+        </svg>
+        全部标签
+      </a>
+      <h1 class="text-3xl font-extrabold tracking-tight">
+        <span class="text-gradient">#{tag}</span>
+      </h1>
+      <p class="text-muted-foreground mt-2 text-sm">共 {taggedPosts.length} 篇文章</p>
+    </div>
 
     {taggedPosts.length === 0 ? (
       <p class="text-muted-foreground">暂无文章。</p>
     ) : (
       <ul class="space-y-6">
-        {taggedPosts.map(post => <Card {...post} />)}
+        {taggedPosts.map((post, i) => <Card {...post} index={i} />)}
       </ul>
     )}
   </main>

@@ -2,31 +2,49 @@
 import type { CollectionEntry } from "astro:content";
 import dayjs from "dayjs";
 
-type Props = CollectionEntry<"posts">;
+type Props = CollectionEntry<"posts"> & { index?: number };
 
-const { data } = Astro.props;
+const { data, index = 0 } = Astro.props;
 const { title, pubDatetime, description, tags } = data;
+const delay = Math.min(index * 70, 420);
 ---
 
-<li class="border-border bg-muted rounded-xl border p-6 transition-shadow hover:shadow-md">
-  <article>
-    <a href={`/posts/${Astro.props.id}`} class="group">
-      <h2 class="group-hover:text-accent mb-2 text-xl font-semibold transition-colors">
+<li class="animate-fade-up" style={`animation-delay:${delay}ms`}>
+  <article class="glass card-lift group relative overflow-hidden rounded-2xl p-6">
+    <div
+      class="absolute inset-x-0 top-0 h-px opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+      style="background-image: linear-gradient(90deg, transparent, oklch(0.62 0.24 310 / 0.7), transparent);"
+    >
+    </div>
+    <a href={`/posts/${Astro.props.id}`} class="group/title">
+      <h2 class="group-hover/title:text-accent mb-2 text-xl font-bold tracking-tight transition-colors">
         {title}
       </h2>
     </a>
-    <p class="text-muted-foreground mb-3 text-sm">
+    <p class="text-muted-foreground mb-3 flex items-center gap-1.5 text-xs font-medium tracking-wide">
+      <svg xmlns="http://www.w3.org/2000/svg" class="size-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" />
+      </svg>
       {dayjs(pubDatetime).format("YYYY 年 M 月 D 日")}
     </p>
-    <p class="text-muted-foreground mb-4 leading-relaxed">{description}</p>
-    {tags && tags.length > 0 && (
-      <div class="flex flex-wrap gap-2">
-        {tags.map(tag => (
-          <span class="bg-accent/10 text-accent rounded-full px-3 py-1 text-xs font-medium">
-            {tag}
-          </span>
-        ))}
-      </div>
-    )}
+    <p class="text-muted-foreground mb-4 text-sm leading-relaxed">{description}</p>
+    <div class="flex items-center justify-between gap-4">
+      {tags && tags.length > 0 ? (
+        <div class="flex flex-wrap gap-2">
+          {tags.map(tag => <span class="chip">{tag}</span>)}
+        </div>
+      ) : (
+        <span></span>
+      )}
+      <a
+        href={`/posts/${Astro.props.id}`}
+        class="text-accent flex shrink-0 items-center gap-1 text-sm font-medium transition-transform duration-200 hover:translate-x-1"
+      >
+        阅读全文
+        <svg xmlns="http://www.w3.org/2000/svg" class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+        </svg>
+      </a>
+    </div>
   </article>
 </li>

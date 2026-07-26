@@ -7,18 +7,27 @@ import config from "@/config";
 
 <Layout title={`搜索 | ${config.site.title}`}>
   <Header />
-  <main class="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
-    <h1 class="mb-8 text-3xl font-bold">搜索</h1>
-    <div id="search"></div>
+  <main class="mx-auto w-full max-w-3xl flex-1 px-4 py-10">
+    <div class="animate-fade-up mb-8">
+      <h1 class="section-title mb-2 text-3xl font-extrabold tracking-tight">搜索</h1>
+      <p class="text-muted-foreground text-sm">输入关键词，快速找到想读的内容</p>
+    </div>
+    <div class="glass animate-fade-up rounded-2xl p-6" style="animation-delay:100ms">
+      <div id="search"></div>
+    </div>
   </main>
   <Footer />
   <link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
   <script is:inline>
     window.addEventListener("DOMContentLoaded", () => {
       const el = document.createElement("script");
-      el.src = "/pagefind/pagefind.js";
+      el.src = "/pagefind/pagefind-ui.js";
       el.onload = () => {
         new PagefindUI({ element: "#search", showSubResults: true });
+      };
+      el.onerror = () => {
+        document.getElementById("search").innerHTML =
+          '<p style="color:var(--color-muted-foreground)">搜索索引未生成。请运行 <code>npm run build</code> 后再试。</p>';
       };
       document.body.appendChild(el);
     });

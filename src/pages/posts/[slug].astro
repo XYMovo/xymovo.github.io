@@ -4,6 +4,7 @@ import PostLayout from "@/layouts/PostLayout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import config from "@/config";
+import dayjs from "dayjs";
 
 export async function getStaticPaths() {
   const posts = await getCollection("posts");
@@ -17,6 +18,9 @@ type Props = { post: any };
 const { post } = Astro.props;
 const { title, description, pubDatetime, modDatetime, tags } = post.data;
 const { Content } = await render(post);
+
+const words = post.body?.length ?? 0;
+const readingMinutes = Math.max(1, Math.round(words / 400));
 ---
 
 <PostLayout
@@ -26,23 +30,91 @@ const { Content } = await render(post);
   modDatetime={modDatetime}
 >
   <Header />
-  <main class="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
-    <article class="prose prose-neutral dark:prose-invert max-w-none">
-      <header class="not-prose mb-8">
-        <h1 class="text-accent mb-2 text-3xl font-bold">{title}</h1>
-        <p class="text-muted-foreground text-sm">
-          {pubDatetime.toLocaleDateString("zh-CN", { year: "numeric", month: "long", day: "numeric" })}
-        </p>
-        {tags?.length > 0 && (
-          <div class="mt-3 flex flex-wrap gap-2">
+  <main class="mx-auto w-full max-w-3xl flex-1 px-4 py-10">
+    <!-- Reading progress -->
+    <div class="fixed inset-x-0 top-0 z-[60] h-0.5">
+      <div
+        id="reading-progress"
+        class="h-full w-0"
+        style="background-image: linear-gradient(90deg, oklch(0.58 0.25 295), oklch(0.62 0.26 330));"
+      >
+      </div>
+    </div>
+
+    <a
+      href="/posts"
+      class="text-muted-foreground hover:text-accent animate-fade-up mb-8 inline-flex items-center gap-1.5 text-sm font-medium transition-colors"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
+      </svg>
+      返回文章列表
+    </a>
+
+    <article class="animate-fade-up" style="animation-delay:80ms">
+      <header class="mb-10">
+        <h1 class="text-gradient mb-4 text-3xl leading-tight font-extrabold tracking-tight sm:text-4xl">
+          {title}
+        </h1>
+        <div class="text-muted-foreground flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+          <span class="flex items-center gap-1.5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" />
+            </svg>
+            {dayjs(pubDatetime).format("YYYY 年 M 月 D 日")}
+          </span>
+          <span class="flex items-center gap-1.5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+            </svg>
+            约 {readingMinutes} 分钟
+          </span>
+          {modDatetime && (
+            <span class="chip">更新于 {dayjs(modDatetime).format("M 月 D 日")}</span>
+          )}
+        </div>
+        {tags && tags.length > 0 && (
+          <div class="mt-5 flex flex-wrap gap-2">
             {tags.map((tag: string) => (
-              <a href={`/tags/${tag}/`} class="bg-accent/10 text-accent hover:bg-accent/20 rounded-full px-3 py-1 text-xs font-medium transition-colors">{tag}</a>
+              <a href={`/tags/${tag}/`} class="chip">#{tag}</a>
             ))}
           </div>
         )}
+        <div
+          class="mt-8 h-px w-full"
+          style="background-image: linear-gradient(90deg, transparent, oklch(0.58 0.25 295 / 0.4), oklch(0.62 0.26 330 / 0.4), transparent);"
+        >
+        </div>
       </header>
-      <Content />
+
+      <div class="prose prose-neutral dark:prose-invert prose-headings:tracking-tight prose-a:text-accent prose-a:decoration-dotted prose-a:underline-offset-4 prose-code:before:content-none prose-code:after:content-none max-w-none">
+        <Content />
+      </div>
     </article>
+
+    <!-- Footer nav -->
+    <div class="mt-14 flex justify-center">
+      <a href="/posts" class="btn-ghost">
+        <svg xmlns="http://www.w3.org/2000/svg" class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
+        </svg>
+        更多文章
+      </a>
+    </div>
   </main>
   <Footer />
 </PostLayout>
+
+<script is:inline data-astro-rerun>
+  (function () {
+    const bar = document.getElementById("reading-progress");
+    if (!bar) return;
+    function update() {
+      const h = document.documentElement;
+      const max = h.scrollHeight - h.clientHeight;
+      bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+    }
+    document.addEventListener("scroll", update, { passive: true });
+    update();
+  })();
+</script>

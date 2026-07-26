@@ -25,44 +25,55 @@ const { page } = Astro.props;
 
 <Layout title={`文章 | ${config.site.title}`}>
   <Header />
-  <main class="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
-    <h1 class="mb-8 text-3xl font-bold">所有文章</h1>
+  <main class="mx-auto w-full max-w-3xl flex-1 px-4 py-10">
+    <div class="animate-fade-up mb-10">
+      <h1 class="section-title mb-2 text-3xl font-extrabold tracking-tight">所有文章</h1>
+      <p class="text-muted-foreground text-sm">
+        共 {page.total} 篇 · 第 {page.currentPage} / {page.lastPage} 页
+      </p>
+    </div>
 
     {page.data.length === 0 ? (
       <p class="text-muted-foreground">暂无文章。</p>
     ) : (
       <ul class="space-y-6">
-        {page.data.map(post => <Card {...post} />)}
+        {page.data.map((post, i) => <Card {...post} index={i} />)}
       </ul>
     )}
 
     {page.lastPage > 1 && (
-      <nav class="mt-12 flex items-center justify-center gap-4" aria-label="分页导航">
+      <nav class="mt-14 flex items-center justify-center gap-3" aria-label="分页导航">
         {page.url.prev ? (
-          <a
-            href={page.url.prev}
-            class="text-accent hover:text-accent/80 flex items-center gap-1 text-sm font-medium transition-colors"
-          >
-            ← 上一页
+          <a href={page.url.prev} class="btn-ghost">
+            <svg xmlns="http://www.w3.org/2000/svg" class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
+            </svg>
+            上一页
           </a>
         ) : (
-          <span class="text-muted-foreground/50 flex items-center gap-1 text-sm">
-            ← 上一页
+          <span class="btn-ghost" aria-disabled="true">
+            <svg xmlns="http://www.w3.org/2000/svg" class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
+            </svg>
+            上一页
           </span>
         )}
-        <span class="text-muted-foreground text-sm">
+        <span class="glass text-muted-foreground rounded-full px-4 py-2 text-sm font-medium">
           {page.currentPage} / {page.lastPage}
         </span>
         {page.url.next ? (
-          <a
-            href={page.url.next}
-            class="text-accent hover:text-accent/80 flex items-center gap-1 text-sm font-medium transition-colors"
-          >
-            下一页 →
+          <a href={page.url.next} class="btn-ghost">
+            下一页
+            <svg xmlns="http://www.w3.org/2000/svg" class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+            </svg>
           </a>
         ) : (
-          <span class="text-muted-foreground/50 flex items-center gap-1 text-sm">
-            下一页 →
+          <span class="btn-ghost" aria-disabled="true">
+            下一页
+            <svg xmlns="http://www.w3.org/2000/svg" class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+            </svg>
           </span>
         )}
       </nav>

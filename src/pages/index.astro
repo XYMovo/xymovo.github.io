@@ -17,34 +17,77 @@ const sortedPosts = allPosts
   );
 
 const latestPosts = sortedPosts.slice(0, config.posts.perIndex);
+const tagSet = new Set(sortedPosts.flatMap(p => p.data.tags));
 ---
 
 <Layout title={config.site.title} description={config.site.description}>
   <Header />
   <main class="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
-    <h1 class="mb-2 text-3xl font-bold">👋 欢迎来访</h1>
-    <p class="text-muted-foreground mb-10">{config.site.subtitle}</p>
+    <!-- Hero -->
+    <section class="animate-fade-up py-14 text-center sm:py-20">
+      <p class="chip mx-auto mb-6 w-fit">
+        <span class="relative flex size-2">
+          <span class="bg-accent absolute inline-flex h-full w-full animate-ping rounded-full opacity-75"></span>
+          <span class="bg-accent relative inline-flex size-2 rounded-full"></span>
+        </span>
+        欢迎来访
+      </p>
+      <h1 class="mb-5 text-4xl leading-tight font-extrabold tracking-tight sm:text-6xl">
+        你好，我是<span class="text-gradient">XYMovo</span>
+      </h1>
+      <p class="text-muted-foreground mx-auto mb-9 max-w-xl text-base leading-relaxed sm:text-lg">
+        {config.site.subtitle} — 在这里记录编程、技术与思考。
+      </p>
+      <div class="flex items-center justify-center gap-4">
+        <a href="/posts" class="btn-primary">
+          浏览文章
+          <svg xmlns="http://www.w3.org/2000/svg" class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+          </svg>
+        </a>
+        <a href="/about" class="btn-ghost">关于我</a>
+      </div>
 
-    <h2 class="mb-6 text-2xl font-bold">最新文章</h2>
+      <!-- Stats -->
+      <div class="mx-auto mt-14 grid max-w-md grid-cols-3 gap-3">
+        <div class="glass rounded-2xl p-4">
+          <p class="text-gradient text-2xl font-extrabold">{sortedPosts.length}</p>
+          <p class="text-muted-foreground mt-1 text-xs font-medium">文章</p>
+        </div>
+        <div class="glass rounded-2xl p-4">
+          <p class="text-gradient text-2xl font-extrabold">{tagSet.size}</p>
+          <p class="text-muted-foreground mt-1 text-xs font-medium">标签</p>
+        </div>
+        <div class="glass rounded-2xl p-4">
+          <p class="text-gradient text-2xl font-extrabold">∞</p>
+          <p class="text-muted-foreground mt-1 text-xs font-medium">灵感</p>
+        </div>
+      </div>
+    </section>
 
-    {latestPosts.length === 0 ? (
-      <p class="text-muted-foreground">暂无文章。</p>
-    ) : (
-      <ul class="space-y-6">
-        {latestPosts.map(post => <Card {...post} />)}
-      </ul>
-    )}
-
-    {sortedPosts.length > config.posts.perIndex && (
-      <div class="mt-10 text-center">
+    <!-- Latest posts -->
+    <section class="py-10">
+      <div class="mb-8 flex items-end justify-between">
+        <h2 class="section-title text-2xl font-bold tracking-tight">最新文章</h2>
         <a
-          href="/posts/"
-          class="text-accent hover:text-accent/80 inline-flex items-center gap-1 text-sm font-medium transition-colors"
+          href="/posts"
+          class="text-accent flex items-center gap-1 text-sm font-medium transition-transform duration-200 hover:translate-x-1"
         >
-          查看全部文章 →
+          全部文章
+          <svg xmlns="http://www.w3.org/2000/svg" class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+          </svg>
         </a>
       </div>
-    )}
+
+      {latestPosts.length === 0 ? (
+        <p class="text-muted-foreground">暂无文章。</p>
+      ) : (
+        <ul class="space-y-6">
+          {latestPosts.map((post, i) => <Card {...post} index={i} />)}
+        </ul>
+      )}
+    </section>
   </main>
   <Footer />
 </Layout>
